@@ -15,5 +15,12 @@ public class WorksWithHerokuServlet extends HttpServlet {
         PrintWriter writer = response.getWriter();
         writer.print("Buddy Works with Heroku");
         writer.close();
+        writer.println("Timestamp    : " + LocalDateTime.now());
+        writer.println("Request URI  : " + request.getRequestURI());
+        writer.println("HTTP Method  : GET");
+        writer.flush();
+
+
+
     }
 }
