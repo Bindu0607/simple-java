@@ -6,21 +6,22 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.time.LocalDateTime;
 
 public class WorksWithHerokuServlet extends HttpServlet {
 
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
         response.setContentType("text/plain");
-        response.setStatus(404);
+        response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+
         PrintWriter writer = response.getWriter();
-        writer.print("Buddy Works with Heroku");
-        writer.close();
+        writer.println("Buddy Works with Heroku");
         writer.println("Timestamp    : " + LocalDateTime.now());
         writer.println("Request URI  : " + request.getRequestURI());
         writer.println("HTTP Method  : GET");
         writer.flush();
-
-
-
+        writer.close();
     }
 }
